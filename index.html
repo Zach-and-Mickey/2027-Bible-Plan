@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <title>2027 Full Bible Reading Plan</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <h1>2027 Full Bible Reading Plan</h1>
+  <div id="readingPlan"></div>
+      <a href='https://zach-and-mickey.github.io/my-blog' target='blank'>Blog</a>
+<script>
+    const plan = [[4,1],[4,1],[5,1],[4,1],[2,1],[4,1],
+[2,1],[2,1],[3,1],[2,1],[3,1],
+[2,1],[3,1],[2,1],[3,1],[3,1],
+[4,1],[3,1],[3,1],[2,1],[2,1],
+[3,1],[3,1],[3,1],[2,1],[2,1],
+[2,1],[2,1],[3,1],[3,1],[3,1],
+[3,1],[3,1],[2,1],[2,1],[3,1],
+[2,1],[1,1],[2,1],[3,1],[3,1],
+[1,1],[2,1],[2,1],[2,1],[2,0],
+[2,1],[1,1],[3,1],[3,1],[2,1],
+[1,1],[2,1],[2,1],[2,1],[3,1],
+[1,1],[3,1],[2,1],[2,1],[3,1],
+[2,1],[2,1],[3,1],[3,1],[2,1],
+[2,1],[3,1],[3,1],[3,1],[4,1],
+[1,1],[3,1],[3,1],[2,1],[3,1],
+[2,1],[2,1],[2,1],[3,1],[3,1],
+[3,1],[2,1],[3,1],[3,1],[2,1],
+[2,1],[2,1],[3,1],[3,1],[3,1],
+[2,1],[4,1],[3,1],[3,1],[4,1],
+[2,1],[2,1],[2,1],[1,1],[3,1],
+[3,1],[2,1],[4,1],[3,1],[2,1],
+[3,1],[4,1],[2,1],[2,1],[2,1],
+[2,1],[2,1],[3,1],[2,1],[2,1],
+[3,1],[1,1],[1,1],[3,1],[2,1],
+[3,1],[2,1],[2,1],[2,1],[3,1],
+[2,1],[3,1],[2,1],[4,1],[3,1],
+[2,1],[3,1],[3,1],[4,1],[3,1],
+[3,1],[4,1],[4,1],[4,1],[3,1],
+[3,1],[4,1],[2,1],[3,1],[5,1],
+[5,1],[3,1],[2,1],[4,1],[2,1],
+[3,1],[3,1],[4,1],[3,1],[3,1],
+[4,1],[3,1],[3,1],[3,1],[3,1],
+[5,1],[5,1],[6,1],[6,1],[5,1],
+[6,1],[5,1],[6,1],[5,1],[12,1],
+[9,1],[9,1],[6,1],[7,1],[8,1],
+[11,1],[7,1],[8,1],[6,1],[8,1],
+[12,1],[4,1],[11,1],[5,1],[16,1],
+[11,1],[7,1],[5,1],[5,1],[5,1],
+[5,1],[5,1],[6,1],[6,1],[8,1],
+[4,1],[4,1],[5,1],[6,1],[6,1],
+[4,1],[5,1],[4,1],[4,1],[4,1],
+[4,1],[6,1],[5,1],[5,1],[3,1],
+[3,1],[3,1],[3,1],[3,1],[2,1],
+[4,1],[3,1],[3,1],[3,1],[2,1],
+[3,1],[3,1],[3,1],[3,1],[4,1],
+[2,1],[2,1],[3,1],[4,1],[4,1],
+[4,1],[3,1],[3,1],[3,1],[2,1],
+[3,1],[4,1],[3,1],[2,1],[3,1],
+[3,1],[3,1],[3,1],[3,1],[3,1],
+[3,1],[3,1],[3,1],[7,1],[7,1],
+[3,1],[5,1],[5,1],[7,1],[5,1],
+[5,1],[5,1],[7,1],[5,1],[6,1]];
+
+// Count weekdays from Jan 1 through today
+function planDay(today, start = new Date(2027, 0, 1)) {
+  const dow = today.getDay();
+  if (dow === 0 || dow === 6) return null;   // weekend
+
+  let count = 0;
+  for (const d = new Date(start); d <= today; d.setDate(d.getDate() + 1)) {
+    if (d.getDay() !== 0 && d.getDay() !== 6) count++;
+  }
+  return count;
+}
+
+// Pick out the chapters for one day
+function reading(day, chapters) {
+  const ntStart = chapters.findIndex(c => c.book === "Matthew");
+  const ot = chapters.slice(0, ntStart);
+  const nt = chapters.slice(ntStart);
+
+  let o = 0, n = 0;
+  for (const [a, b] of plan.slice(0, day - 1)) {
+    o += a;
+    n += b;
+  }
+  const [a, b] = plan[day - 1];
+  return [...ot.slice(o, o + a), ...nt.slice(n, n + b)];
+}
+
+function showMessage(text) {
+  document.getElementById('readingPlan').textContent = text;
+}
+
+function displayTodayReading(readings) {
+  const day = new Date();
+  const dateTimeFormatter = new Intl.DateTimeFormat("en-US", {dateStyle: "long"});
+  const formatDate = dateTimeFormatter.format(day);
+  const weekday = new Date().toLocaleString('en-US', { weekday: 'long' });
+  const header = document.createElement('h3');
+  header.textContent = `${weekday}, ${formatDate}`;
+
+  const ul = document.createElement('ul');
+  readings.forEach(r => {
+    const li = document.createElement('li');
+    li.textContent = `${r.book} ${r.Chapter}`;
+    ul.appendChild(li);
+  });
+
+  document.getElementById('readingPlan').replaceChildren(header, ul);
+}
+
+async function main() {
+  const day = planDay(new Date());
+
+  if (day === null) return showMessage("It's the weekend. Catch up!");
+  if (day === 0) return showMessage("The plan starts January 1.");
+  if (day > plan.length) return showMessage("Plan finished!");
+
+  try {
+    const response = await fetch('books_with_chapters.json');
+    const chapters = await response.json();
+    displayTodayReading(reading(day, chapters));
+  } catch (error) {
+    console.error('Error fetching Bible data:', error);
+  }
+}
+
+main();
+
+// Log any reading day, e.g. logDay(100) or logDay(1, 10)
+async function logDay(first, last = first) {
+  const response = await fetch('books_with_chapters.json');
+  const chapters = await response.json();
+
+  for (let day = first; day <= last; day++) {
+    const list = reading(day, chapters).map(c => `${c.book} ${c.Chapter}`);
+    console.log(`Day ${day} [${plan[day - 1]}]: ${list.join(', ')}`);
+  }
+}
+</script>
+</body>
+</html>

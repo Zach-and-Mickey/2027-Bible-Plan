@@ -1,0 +1,76 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: linear-gradient(to bottom, rgb(93, 95, 226), rgb(52 58 227))
+}
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  min-height: 100vh;
+  height: 100%;
+}
+main {
+  flex-grow: 1;
+}
+h1 {
+  text-align: center;
+  font-size: clamp(1rem, 1vw + 1rem, 4rem);
+  font-family: cursive;
+  text-decoration: underline;
+  text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.6), -1px -1px 5px rgba(255, 255, 255, 0.6), 1px -1px 5px rgba(255, 255, 255, 0.6), -1px 1px 5px rgba(255, 255, 255, 0.6)
+}
+label {
+  color: blue;
+  font-size: clamp(0.75rem, 2vw, 3rem);
+  margin: 1vh 1vw;
+}
+a {
+    color: black;
+}
+
+.previousButton {
+  position: fixed;
+  top: 50%;
+  left: 5%;
+            width: 0;
+            height: 0;
+            background-color: transparent;
+            border: 20px solid transparent;
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: blue; /* Arrow color */
+            clip-path: polygon(75% 0%, 0% 50%, 75% 100%);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+}
+ 
+.nextButton {
+  position: fixed;
+  top: 50%;
+  right: 5%;
+            width: 0;
+            height: 0;
+            background-color: transparent;
+            border: 20px solid transparent;
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background-color: blue; /* Arrow color */
+            clip-path: polygon(25% 0%, 100% 50%, 25% 100%); /* Triangle shape */
+            cursor: pointer;
+            transition: transform 0.3s ease;
+}
+button {
+  color: blue;
+  font-size: clamp(1rem, 2vw, 2rem);
+  border-radius: 20px;
+  transition: 0.3s ease-in-out;
+}
+button:hover {
+  background-color: gray;
+}
