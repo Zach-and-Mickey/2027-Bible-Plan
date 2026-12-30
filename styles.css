@@ -18,8 +18,8 @@ main {
 }
 h1 {
   text-align: center;
-  font-size: clamp(1rem, 1vw + 1rem, 4rem);
-  font-family: cursive;
+  font-size: clamp(1rem, 3vw, 4rem);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
   text-decoration: underline;
   text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.6), -1px -1px 5px rgba(255, 255, 255, 0.6), 1px -1px 5px rgba(255, 255, 255, 0.6), -1px 1px 5px rgba(255, 255, 255, 0.6)
 }
@@ -30,8 +30,11 @@ label {
 }
 a {
     color: black;
+    font-size: 3vw;
 }
-
+#readingPlan {
+    font-size: 3vw;
+}
 .previousButton {
   position: fixed;
   top: 50%;
