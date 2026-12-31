@@ -3,10 +3,11 @@ body {
   margin: 0;
   padding: 0;
   width: 100%;
-  background: linear-gradient(to bottom, rgb(93, 95, 226), rgb(52 58 227))
+  background: linear-gradient(to bottom, darkgray, gray)
 }
 body {
   display: flex;
+  color: ivory;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
@@ -29,8 +30,8 @@ label {
   margin: 1vh 1vw;
 }
 a {
-    color: black;
-    font-size: 3rwm;
+    color: ivory;
+    font-size: 3rem;
 }
 #readingPlan {
     font-size: 3rem;
