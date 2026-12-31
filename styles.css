@@ -18,7 +18,7 @@ main {
 }
 h1 {
   text-align: center;
-  font-size: clamp(1rem, 3vw, 4rem);
+  font-size: 36px;
   font-family: Verdana, Geneva, Tahoma, sans-serif;
   text-decoration: underline;
   text-shadow: 1px 1px 5px rgba(255, 255, 255, 0.6), -1px -1px 5px rgba(255, 255, 255, 0.6), 1px -1px 5px rgba(255, 255, 255, 0.6), -1px 1px 5px rgba(255, 255, 255, 0.6)
